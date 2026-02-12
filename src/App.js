@@ -2,19 +2,18 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import CVModal from './components/CVModal';
 import Footer from './components/Footer';
+
 import Zanzare from './pages/Zanzare';
 import Comune from './pages/Comune';
 import Circeo from './pages/Circeo';
 import Ponti from './pages/Ponti';
+import Home from './pages/Home';
+import './styles/app-rationalist.css';
 
 const translations = {
     it: {
         title: "Antonio Taormina",
         viewCV: "Visualizza CV dell'Artista"
-    },
-    en: {
-        title: "Artist Gallery",
-        viewCV: "View Artist CV"
     }
 };
 
@@ -26,20 +25,15 @@ function App() {
     return (
         <Router>
             <div style={{ display: 'flex' }}>
+
                 {/* Sidebar Navigation */}
-                <nav style={{
-                    width: '150px',
-                    padding: '20px',
-                    backgroundColor: '#000',
-                    color: '#fff',
-                    borderRight: '2px solid white'
-                }}>
-                    <ul style={{ listStyleType: 'none', padding: 0 }}>
+                <nav >
+                    <ol >
                         <li><Link to="/zanzare" style={{ color: 'white' }}>Zanzare</Link></li>
                         <li><Link to="/comune" style={{ color: 'white' }}>Comune</Link></li>
                         <li><Link to="/circeo" style={{ color: 'white' }}>Circeo</Link></li>
                         <li><Link to="/ponti" style={{ color: 'white' }}>Ponti</Link></li>
-                    </ul>
+                    </ol>
                 </nav>
 
                 {/* Main Content Area */}
@@ -56,39 +50,31 @@ function App() {
                         alignItems: 'center'
                     }}>
                         <h1>{t.title}</h1>
-                        <img
-                            src="/uk_flag.png"
-                            alt="Switch to English"
-                            style={{ cursor: 'pointer', width: '30px', height: '20px' }}
-                            onClick={() => setLang(lang === 'it' ? 'en' : 'it')}
-                        />
-                                            {/* Home icon link */}
-                        <Link to="/">
-                            <img
-                                src="/home_icon.png"
-                                alt="Back to Home"
-                                style={{ cursor: 'pointer', width: '30px', height: '30px' }}
-                            />
+
+                        {/* Home icon link */}
+                        <Link to="/" className="home-link" aria-label="Back to Home" style={{ color: 'white' }}>
+                            <img src="/Torre.png" alt="Home" width={54} height={54} style={{ filter: 'invert(100%)', align: 'center' }} />
                         </Link>
                     </div>
 
-                    <button onClick={() => setShowCV(true)}>{t.viewCV}</button>
+                    <button onClick={() => setShowCV(true)}>
+                        {t.viewCV}
+                    </button>
 
                     <Routes>
-                        <Route path="/zanzare" element={<Zanzare />} />
-                        <Route path="/comune" element={<Comune />} />
-                        <Route path="/circeo" element={<Circeo />} />
-                        <Route path="/ponti" element={<Ponti />} />
-                        <Route path="/" element={<Circeo />} />
+                        <Route path="/" element={<Home />} />
+                        <Route path="/zanzare" element={<Zanzare title="Zanzare" basePath="zanzare" />} />
+                        <Route path="/comune" element={<Comune title="Comune" basePath="comune" />} />
+                        <Route path="/circeo" element={<Circeo title="Circeo" basePath="circeo" />} />
+                        <Route path="/ponti" element={<Ponti title="Ponti" basePath="ponti" />} />
                     </Routes>
 
-
-
                     {showCV && <CVModal onClose={() => setShowCV(false)} lang={lang} />}
+
                     <Footer lang={lang} />
                 </main>
-            </div>
-        </Router>
+            </div >
+        </Router >
     );
 }
 

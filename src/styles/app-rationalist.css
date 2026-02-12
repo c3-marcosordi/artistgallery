@@ -1,0 +1,364 @@
+/* ===============================
+   Tema Razionalista (neutro)
+   Estetica: ordine, griglie, geometrie pure,
+   contrasti netti BN, accenti minimali.
+   =============================== */
+
+/* Variabili di tema */
+:root {
+  --bg: #0a0a0a;            /* quasi-nero, profondo ma non assoluto */
+  --surface: #111214;        /* sfondo pannelli */
+  --surface-alt: #16181b;    /* varianti superficie */
+  --text: #f2f2f2;           /* testo principale */
+  --muted: #b8bcc4;          /* testo attenuato */
+  --line: #2a2d31;           /* linee, bordi sottili */
+  --accent: #d2d2d2;         /* accento sobrio (grigio chiaro) */
+  --focus: #9aa6b2;          /* stato focus accessibile */
+  --success: #8bb27a;        /* verde tenue, non saturo */
+  --danger: #c27474;         /* rosso mattone attenuato, non ideologico */
+
+  --radius: 2px;             /* angoli quasi retti */
+  --shadow-1: 0 1px 0 rgba(0,0,0,0.4);
+  --shadow-2: 0 2px 8px rgba(0,0,0,0.35);
+
+  --step-1: 4px;
+  --step-2: 8px;
+  --step-3: 12px;
+  --step-4: 16px;
+  --step-5: 24px;
+  --step-6: 32px;
+  --step-7: 48px;
+}
+
+/* Reset minimale e base tipografica */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", "Fira Sans", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.4;
+  letter-spacing: 0.02em; /* micro tracking per look tecnico */
+}
+
+/* Contenitori e griglia */
+.container {
+  width: min(1120px, 92vw);
+  margin-inline: auto;
+  padding-inline: var(--step-5);
+}
+
+.grid {
+  display: grid;
+  gap: var(--step-5);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 900px) {
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+}
+
+/* Barre, divisori, moduli */
+.rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin-block: var(--step-6);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: var(--step-6);
+}
+
+/* Header razionalista */
+.app-header {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to bottom, #0c0d0f, var(--surface));
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--step-5);
+  padding: var(--step-6) var(--step-5);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--step-3);
+}
+
+.brand__title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(18px, 2.2vw, 28px);
+}
+
+.brand__subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Nav laterale in stile “monolite” */
+.sidebar {
+  width: 180px;
+  min-height: 100vh;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  padding: var(--step-6) var(--step-4);
+  position: sticky;
+  top: 0;
+}
+
+.nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--step-3);
+}
+
+.nav a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.92rem;
+  padding: var(--step-3) var(--step-2);
+  border: 1px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.nav a:hover {
+  border-color: var(--line);
+  background: var(--surface-alt);
+}
+
+.nav a[aria-current="page"],
+.nav .active {
+  border-color: var(--accent);
+  background: #131518;
+}
+
+/* Contenuto principale */
+.main {
+  flex: 1;
+  padding: var(--step-6);
+  background: var(--bg);
+}
+
+.main__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--step-4);
+  margin-bottom: var(--step-5);
+}
+
+h1, h2, h3 {
+  margin: 0 0 var(--step-4) 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+h1 { font-size: clamp(22px, 2.6vw, 32px); }
+h2 { font-size: clamp(18px, 2.2vw, 26px); }
+h3 { font-size: clamp(16px, 2vw, 22px); }
+
+/* Pulsanti geometrici */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--step-2);
+  padding: var(--step-3) var(--step-5);
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0; /* stile squadrato */
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+.btn--primary {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+.btn--success {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.btn--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Cards / moduli */
+.card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: var(--step-5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+.card__title {
+  margin-bottom: var(--step-3);
+}
+
+.card__meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--step-3);
+}
+
+/* Liste ordinate e puntate in stile tecnico */
+.list {
+  padding-left: 1.2rem;
+  margin: 0 0 var(--step-5) 0;
+}
+.list li {
+  margin: 0 0 var(--step-2) 0;
+}
+
+/* Footer */
+.app-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--surface);
+  padding: var(--step-5) var(--step-6);
+  letter-spacing: 0.04em;
+}
+
+/* Layout app con sidebar */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-shell .sidebar { flex: 0 0 180px; }
+.app-shell .main { flex: 1 1 auto; }
+
+/* Link e stati */
+a {
+  color: var(--text);
+}
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Immagini con cornice tecnica */
+.figure {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: var(--step-2);
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tabelle essenziali */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--line);
+  padding: var(--step-3) var(--step-4);
+}
+
+.table th {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  color: var(--muted);
+  background: #121316;
+}
+
+/* Moduli */
+.input, .select, .textarea {
+  width: 100%;
+  background: #0f1113;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: var(--step-3) var(--step-4);
+  border-radius: 0;
+}
+
+.input:focus, .select:focus, .textarea:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* Utilità */
+.m0 { margin: 0 !important; }
+.mt-1 { margin-top: var(--step-2) !important; }
+.mt-2 { margin-top: var(--step-3) !important; }
+.mt-3 { margin-top: var(--step-4) !important; }
+.mt-4 { margin-top: var(--step-5) !important; }
+.mt-5 { margin-top: var(--step-6) !important; }
+
+.mb-1 { margin-bottom: var(--step-2) !important; }
+.mb-2 { margin-bottom: var(--step-3) !important; }
+.mb-3 { margin-bottom: var(--step-4) !important; }
+.mb-4 { margin-bottom: var(--step-5) !important; }
+.mb-5 { margin-bottom: var(--step-6) !important; }
+
+.center { display: grid; place-items: center; }
+.hidden { display: none !important; }
